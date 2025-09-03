@@ -1,0 +1,12 @@
+[target.'cfg(all(target_arch = "arm", target_os = "none"))']
+runner = "probe-rs run --chip nRF52805_xxAA"
+[build]
+target = "thumbv7em-none-eabi"
+
+[env]
+DEFMT_LOG = "info"
+
+[unstable]
+build-std = ["core", "panic_abort", "alloc"]
+# build-std = ["core", "alloc"]
+build-std-features = ["optimize_for_size", "panic_immediate_abort"]

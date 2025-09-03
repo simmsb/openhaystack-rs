@@ -1,0 +1,52 @@
+[package]
+edition = "2024"
+name = "tracker"
+version = "0.1.0"
+authors = ["Ben Simms <ben@bensimms.moe>"]
+resolver = "2"
+
+[[bin]]
+name = "tracker"
+test = false
+bench = false
+
+[dependencies]
+defmt = "1.0"
+defmt-rtt = "1.0"
+panic-probe = { version = "1.0", features = ["print-defmt"] }
+
+embedded-hal = "1.0.0"
+embedded-hal-async = "1.0.0"
+embedded-io = "0.6.1"
+embedded-io-async = "0.6.1"
+embedded-storage = "0.3.1"
+
+cortex-m-rt = "0.7.5"
+
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+embassy-nrf = { version = "0.7", features = ["defmt", "nrf52805", "time-driver-rtc1", "gpiote", "unstable-pac", "time"] }
+embassy-executor = { version = "0.9", features = ["arch-cortex-m", "executor-thread", "defmt", "executor-interrupt"] }
+embassy-sync = { version = "0.7" }
+embassy-time = { version = "0.4", features = ["defmt", "defmt-timestamp-uptime"] }
+nrf-sdc = { version = "0.3.0", default-features = false, features = ["defmt", "nrf52805", "peripheral"] }
+nrf-mpsl = { version = "0.3.0", default-features = false, features = ["defmt", "nrf52805"] }
+bt-hci = { version = "0.4.0", default-features = false, features = ["defmt", "embassy-time", "uuid"] }
+static_cell = "2.1.1"
+embassy-futures = "0.1.2"
+trouble-host = { version = "0.2.4", default-features = false, features = ["default-packet-pool", "defmt", "derive", "gatt", "peripheral"], git = "https://github.com/simmsb/trouble" }
+panic-reset = "0.1.1"
+[profile.release]
+codegen-units = 1
+debug = 2
+lto = 'fat'
+opt-level = 'z'
+incremental = false
+panic = 'abort'
+
+[profile.dev]
+debug = 2
+lto = true
+opt-level = "z"
+
+[features]
+panic_probe = []
